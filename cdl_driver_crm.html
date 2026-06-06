@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--navy:#0a1628;--navy2:#0f2040;--navy3:#162a50;
+--gold:#f5a623;--gold2:#e8941a;
+--text:#e8edf5;--text2:#8fa3c0;--text3:#5a7499;
+--border:#1e3455;--border2:#2a4570;
+--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--blue:#3b82f6;--purple:#a855f7;--teal:#14b8a6;--pink:#ec4899;--cyan:#06b6d4;
+--card:#0d1e38;--card2:#111f3a;
+}
+body{background:var(--navy);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;width:220px;height:100vh;background:var(--navy2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100}
+.logo{padding:20px 18px 16px;border-bottom:1px solid var(--border)}
+.logo-mark{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#fff;letter-spacing:-0.3px}
+.logo-mark span{color:var(--gold)}
+.logo-sub{font-size:10px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.nav{padding:12px 0;flex:1}
+.nav-label{padding:8px 18px 4px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;color:var(--text2);font-size:13px;font-weight:500;border-left:2px solid transparent;transition:all .15s}
+.nav-item:hover{background:rgba(245,166,35,.06);color:var(--text)}
+.nav-item.active{background:rgba(245,166,35,.1);color:var(--gold);border-left-color:var(--gold)}
+.nav-item i{font-size:16px}
+.nav-badge{margin-left:auto;background:var(--gold);color:#000;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px}
+.sidebar-bottom{padding:14px 18px;border-top:1px solid var(--border)}
+.user-row{display:flex;align-items:center;gap:10px}
+.user-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold) 0%,#e8941a 100%);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#000}
+.user-name{font-size:13px;font-weight:500}
+.user-role{font-size:11px;color:var(--text3)}
+
+/* MAIN */
+.main{margin-left:220px;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--navy2);border-bottom:1px solid var(--border);padding:0 24px;height:56px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:50}
+.page-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#fff}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.search-bar{background:var(--card);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 12px;height:34px;width:220px}
+.search-bar input{background:none;border:none;outline:none;color:var(--text);font-size:13px;width:100%;font-family:inherit}
+.search-bar input::placeholder{color:var(--text3)}
+.search-bar i{color:var(--text3);font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:0 14px;height:34px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:inherit;transition:all .15s}
+.btn-gold{background:var(--gold);color:#000}
+.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--border2);color:var(--text)}
+.icon-btn{width:34px;height:34px;border-radius:8px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2)}
+.icon-btn:hover{border-color:var(--border2);color:var(--text)}
+
+.content{padding:22px 24px;flex:1}
+
+/* STATS ROW */
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.stat-card:hover{border-color:var(--border2)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.stat-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.stat-delta{font-size:11px;font-weight:500;padding:2px 7px;border-radius:20px}
+.stat-num{font-size:26px;font-weight:600;font-family:'Syne',sans-serif;color:#fff;line-height:1}
+.stat-label{font-size:11px;color:var(--text3);margin-top:4px;text-transform:uppercase;letter-spacing:.8px}
+
+/* PIPELINE */
+.pipeline-wrap{overflow-x:auto;margin-bottom:22px;padding-bottom:4px}
+.pipeline{display:flex;gap:3px;min-width:900px}
+.pipe-stage{flex:1;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.pipe-head{padding:10px 12px 8px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.pipe-head-name{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px}
+.pipe-count{font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px}
+.pipe-body{padding:8px;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.pipe-card{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:9px 10px;cursor:pointer;transition:all .15s}
+.pipe-card:hover{border-color:var(--border2);background:#152340}
+.pipe-card-name{font-size:12px;font-weight:600;color:#fff;margin-bottom:3px}
+.pipe-card-info{font-size:11px;color:var(--text3)}
+.pipe-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}
+
+/* TABLE */
+.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:22px}
+.table-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.table-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff;margin-right:auto}
+.filter-tabs{display:flex;gap:2px;background:var(--navy);border-radius:8px;padding:3px}
+.ftab{padding:4px 12px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;color:var(--text3)}
+.ftab.active{background:var(--card);color:var(--text)}
+table{width:100%;border-collapse:collapse}
+th{padding:9px 14px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:11px 14px;font-size:13px;border-bottom:1px solid rgba(30,52,85,.5);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.driver-cell{display:flex;align-items:center;gap:10px}
+.driver-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.driver-name{font-weight:600;color:#fff;font-size:13px}
+.driver-id{font-size:11px;color:var(--text3)}
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.score-bar-wrap{display:flex;align-items:center;gap:8px}
+.score-bar{height:4px;border-radius:2px;background:var(--border);flex:1;max-width:60px;overflow:hidden}
+.score-fill{height:100%;border-radius:2px}
+.score-num{font-size:12px;font-weight:600;min-width:28px}
+.action-cell{display:flex;gap:6px}
+.row-btn{width:28px;height:28px;border-radius:6px;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text3);font-size:14px}
+.row-btn:hover{border-color:var(--border2);color:var(--text)}
+.cdl-btn{background:rgba(245,166,35,.12);border-color:rgba(245,166,35,.3);color:var(--gold)}
+.cdl-btn:hover{background:rgba(245,166,35,.2)}
+.flag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px}
+
+/* DRAWER OVERLAY */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer-overlay.open{opacity:1;pointer-events:all}
+.drawer{position:fixed;right:0;top:0;height:100vh;width:480px;background:var(--navy2);border-left:1px solid var(--border);z-index:201;transform:translateX(100%);transition:transform .25s;overflow-y:auto}
+.drawer.open{transform:translateX(0)}
+.drawer-top{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:14px;position:sticky;top:0;background:var(--navy2);z-index:2}
+.drawer-av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0}
+.drawer-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:#fff}
+.drawer-meta{font-size:12px;color:var(--text3);margin-top:3px}
+.drawer-close{margin-left:auto;width:30px;height:30px;border-radius:8px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);flex-shrink:0;font-size:15px}
+.drawer-body{padding:18px 20px}
+.d-section{margin-bottom:20px}
+.d-section-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.d-field{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:9px 12px}
+.d-field-label{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-bottom:3px}
+.d-field-val{font-size:13px;font-weight:500;color:#fff}
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:12px;position:relative}
+.tl-left{display:flex;flex-direction:column;align-items:center;width:24px;flex-shrink:0}
+.tl-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;z-index:1}
+.tl-line{flex:1;width:2px;background:var(--border);min-height:16px}
+.tl-item:last-child .tl-line{display:none}
+.tl-right{padding-bottom:16px;flex:1}
+.tl-label{font-size:13px;font-weight:500;color:#fff}
+.tl-date{font-size:11px;color:var(--text3);margin-top:1px}
+.tl-note{font-size:12px;color:var(--text2);margin-top:5px;padding:8px 10px;background:var(--card);border-radius:6px;border-left:2px solid var(--border2)}
+.note-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.note-box textarea{background:none;border:none;outline:none;color:var(--text);font-family:inherit;font-size:13px;width:100%;resize:none;line-height:1.6;min-height:70px}
+.note-box textarea::placeholder{color:var(--text3)}
+.note-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px;border-top:1px solid var(--border);padding-top:8px}
+.stage-select{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 12px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stage-opt{display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:12px;color:var(--text2);transition:all .15s;border:1px solid transparent}
+.stage-opt:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.stage-opt.active-stage{background:rgba(245,166,35,.1);border-color:rgba(245,166,35,.3);color:var(--gold)}
+.stage-opt i{font-size:15px}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-bg.open{opacity:1;pointer-events:all}
+.modal{background:var(--navy2);border:1px solid var(--border);border-radius:14px;width:520px;padding:24px;position:relative}
+.modal-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:18px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text3)}
+.form-group input,.form-group select{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-family:inherit;font-size:13px;outline:none}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold)}
+.form-group select{cursor:pointer}
+.form-group select option{background:var(--card)}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:#22c55e;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:500;z-index:500;transform:translateY(60px);opacity:0;transition:all .3s}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* RESPONSIVE TWEAKS */
+.two-col{display:grid;grid-template-columns:1fr 340px;gap:18px;margin-bottom:22px}
+.right-col{display:flex;flex-direction:column;gap:18px}
+.widget-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+.widget-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.mini-driver{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(30,52,85,.5)}
+.mini-driver:last-child{border-bottom:none}
+.activity-item{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(30,52,85,.5);align-items:flex-start}
+.activity-item:last-child{border-bottom:none}
+.activity-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.activity-text{font-size:12px;color:var(--text2);line-height:1.5;flex:1}
+.activity-time{font-size:11px;color:var(--text3);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">CDL<span>Score</span> CRM</div>
+    <div class="logo-sub">Driver Management</div>
+  </div>
+  <div class="nav">
+    <div class="nav-label">Main</div>
+    <div class="nav-item active" onclick="setNav(this)"><i class="ti ti-layout-dashboard"></i> Dashboard</div>
+    <div class="nav-item" onclick="setNav(this)"><i class="ti ti-users"></i> Drivers <span class="nav-badge">24</span></div>
+    <div class="nav-item" onclick="setNav(this)"><i class="ti ti-kanban"></i> Pipeline</div>
+    <div class="nav-item" onclick="setNav(this)"><i class="ti ti-clipboard-list"></i> Tasks</div>
+    <div class="nav-label">Tools</div>
+    <div class="nav-item" onclick="setNav(this)"><i class="ti ti-file-analytics"></i> Reports</div>
+    <div class="nav-item" onclick="setNav(this)"><i class="ti ti-bell"></i> Alerts <span class="nav-badge" style="background:var(--red);color:#fff">3</span></div>
+    <div class="nav-item" onclick="setNav(this)"><i class="ti ti-building-factory-2"></i> Carriers</div>
+    <div class="nav-item" onclick="openCDLScore()" style="gap:10px"><i class="ti ti-external-link"></i> CDL Score ↗</div>
+    <div class="nav-label">Settings</div>
+    <div class="nav-item" onclick="setNav(this)"><i class="ti ti-settings"></i> Settings</div>
+  </div>
+  <div class="sidebar-bottom">
+    <div class="user-row">
+      <div class="user-av">JR</div>
+      <div>
+        <div class="user-name">Jordan R.</div>
+        <div class="user-role">Recruiter · Admin</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="page-title">Driver CRM</div>
+    <div class="search-bar">
+      <i class="ti ti-search"></i>
+      <input type="text" id="searchInput" placeholder="Search drivers, DOT#, CDL..." oninput="filterDrivers()">
+    </div>
+    <div class="topbar-right">
+      <div class="icon-btn" title="Notifications"><i class="ti ti-bell"></i></div>
+      <div class="icon-btn" title="Import"><i class="ti ti-download"></i></div>
+      <button class="btn btn-gold" onclick="openAddModal()"><i class="ti ti-plus"></i> Add Driver</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:rgba(59,130,246,.12);color:var(--blue)"><i class="ti ti-users"></i></div>
+          <span class="stat-delta" style="background:rgba(34,197,94,.12);color:var(--green)">+4</span>
+        </div>
+        <div class="stat-num">24</div>
+        <div class="stat-label">Total Drivers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:rgba(245,166,35,.12);color:var(--gold)"><i class="ti ti-loader"></i></div>
+          <span class="stat-delta" style="background:rgba(245,166,35,.12);color:var(--gold)">Active</span>
+        </div>
+        <div class="stat-num">9</div>
+        <div class="stat-label">In Pipeline</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:rgba(34,197,94,.12);color:var(--green)"><i class="ti ti-circle-check"></i></div>
+          <span class="stat-delta" style="background:rgba(34,197,94,.12);color:var(--green)">This mo.</span>
+        </div>
+        <div class="stat-num">6</div>
+        <div class="stat-label">Hired</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:rgba(168,85,247,.12);color:var(--purple)"><i class="ti ti-flask"></i></div>
+          <span class="stat-delta" style="background:rgba(245,158,11,.12);color:var(--amber)">Pending</span>
+        </div>
+        <div class="stat-num">5</div>
+        <div class="stat-label">Drug Tests</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon" style="background:rgba(20,184,166,.12);color:var(--teal)"><i class="ti ti-chart-bar"></i></div>
+          <span class="stat-delta" style="background:rgba(34,197,94,.12);color:var(--green)">↑2</span>
+        </div>
+        <div class="stat-num">87</div>
+        <div class="stat-label">Avg CDL Score</div>
+      </div>
+    </div>
+
+    <!-- PIPELINE -->
+    <div class="table-wrap" style="margin-bottom:18px">
+      <div class="table-header">
+        <div class="table-title"><i class="ti ti-kanban" style="color:var(--gold);margin-right:8px"></i>Hiring Pipeline</div>
+        <button class="btn btn-ghost" style="font-size:12px" onclick="togglePipeline()"><i class="ti ti-eye" id="pipeToggleIcon"></i> <span id="pipeToggleText">Hide</span></button>
+      </div>
+      <div id="pipelineBody" style="padding:14px 14px 10px">
+        <div class="pipeline">
+          <div class="pipe-stage">
+            <div class="pipe-head">
+              <span class="pipe-head-name" style="color:#8fa3c0">Lead</span>
+              <span class="pipe-count" style="background:rgba(143,163,192,.15);color:#8fa3c0">3</span>
+            </div>
+            <div class="pipe-body">
+              <div class="pipe-card" onclick="openDrawer(0)"><div class="pipe-card-name">D. Williams</div><div class="pipe-card-info"><span class="pipe-dot" style="background:#8fa3c0"></span>CDL-A · TX</div></div>
+              <div class="pipe-card" onclick="openDrawer(7)"><div class="pipe-card-name">R. Okafor</div><div class="pipe-card-info"><span class="pipe-dot" style="background:#8fa3c0"></span>CDL-A · GA</div></div>
+              <div class="pipe-card"><div class="pipe-card-name">K. Noel</div><div class="pipe-card-info"><span class="pipe-dot" style="background:#8fa3c0"></span>CDL-B · OH</div></div>
+            </div>
+          </div>
+          <div class="pipe-stage">
+            <div class="pipe-head">
+              <span class="pipe-head-name" style="color:var(--blue)">Application</span>
+              <span class="pipe-count" style="background:rgba(59,130,246,.15);color:var(--blue)">2</span>
+            </div>
+            <div class="pipe-body">
+              <div class="pipe-card" onclick="openDrawer(3)"><div class="pipe-card-name">M. Torres</div><div class="pipe-card-info"><span class="pipe-dot" style="background:var(--blue)"></span>CDL-A · CA</div></div>
+              <div class="pipe-card"><div class="pipe-card-name">A. Nguyen</div><div class="pipe-card-info"><span class="pipe-dot" style="background:var(--blue)"></span>CDL-A · FL</div></div>
+            </div>
+          </div>
+          <div class="pipe-stage">
+            <div class="pipe-head">
+              <span class="pipe-head-name" style="color:var(--purple)">Drug Test</span>
+              <span class="pipe-count" style="background:rgba(168,85,247,.15);color:var(--purple)">2</span>
+            </div>
+            <div class="pipe-body">
+              <div class="pipe-card" onclick="openDrawer(1)"><div class="pipe-card-name">J. Carter</div><div class="pipe-card-info"><span class="pipe-dot" style="background:var(--purple)"></span>CDL-A · IL</div></div>
+              <div class="pipe-card"><div class="pipe-card-name">P. Singh</div><div class="pipe-card-info"><span class="pipe-dot" style="background:var(--purple)"></span>CDL-A · TX</div></div>
+            </div>
+          </div>
+          <div class="pipe-stage">
+            <div class="pipe-head">
+              <span class="pipe-head-name" style="color:var(--amber)">Orientation</span>
+              <span class="pipe-count" style="background:rgba(245,158,11,.15);color:var(--amber)">1</span>
+            </div>
+            <div class="pipe-body">
+              <div class="pipe-card" onclick="openDrawer(2)"><div class="pipe-card-name">L. Johnson</div><div class="pipe-card-info"><span class="pipe-dot" style="background:var(--amber)"></span>CDL-A · AZ</div></div>
+            </div>
+          </div>
+          <div class="pipe-stage">
+            <div class="pipe-head">
+              <span class="pipe-head-name" style="color:var(--teal)">Pre-hire</span>
+              <span class="pipe-count" style="background:rgba(20,184,166,.15);color:var(--teal)">1</span>
+            </div>
+            <div class="pipe-body">
+              <div class="pipe-card" onclick="openDrawer(4)"><div class="pipe-card-name">B. Martinez</div><div class="pipe-card-info"><span class="pipe-dot" style="background:var(--teal)"></span>CDL-A · NV</div></div>
+            </div>
+          </div>
+          <div class="pipe-stage">
+            <div class="pipe-head">
+              <span class="pipe-head-name" style="color:var(--green)">Hired</span>
+              <span class="pipe-count" style="background:rgba(34,197,94,.15);color:var(--green)">6</span>
+            </div>
+            <div class="pipe-body">
+              <div class="pipe-card" onclick="openDrawer(5)"><div class="pipe-card-name">R. Caldwell</div><div class="pipe-card-info"><span class="pipe-dot" style="background:var(--green)"></span>CDL-A · OH</div></div>
+              <div class="pipe-card" onclick="openDrawer(6)"><div class="pipe-card-name">S. Patel</div><div class="pipe-card-info"><span class="pipe-dot" style="background:var(--green)"></span>CDL-A · MI</div></div>
+              <div class="pipe-card"><div class="pipe-card-name">+4 more</div><div class="pipe-card-info" style="color:var(--text3)">View all →</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TWO COL -->
+    <div class="two-col">
+      <!-- DRIVER TABLE -->
+      <div>
+        <div class="table-wrap">
+          <div class="table-header">
+            <div class="table-title"><i class="ti ti-users" style="color:var(--gold);margin-right:8px"></i>All Drivers</div>
+            <div class="filter-tabs">
+              <div class="ftab active" onclick="filterTab(this,'all')">All</div>
+              <div class="ftab" onclick="filterTab(this,'active')">Active</div>
+              <div class="ftab" onclick="filterTab(this,'pipeline')">Pipeline</div>
+              <div class="ftab" onclick="filterTab(this,'hired')">Hired</div>
+            </div>
+            <div class="icon-btn" title="Export"><i class="ti ti-file-export"></i></div>
+            <div class="icon-btn" title="Columns"><i class="ti ti-adjustments"></i></div>
+          </div>
+          <table id="driverTable">
+            <thead>
+              <tr>
+                <th>Driver</th>
+                <th>CDL</th>
+                <th>Stage</th>
+                <th>CDL Score</th>
+                <th>Flag</th>
+                <th>Phone</th>
+                <th>Added</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="driverBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-col">
+        <!-- UPCOMING -->
+        <div class="widget-card">
+          <div class="widget-title"><span><i class="ti ti-calendar" style="color:var(--gold);margin-right:7px"></i>Upcoming</span><span style="font-size:11px;color:var(--text3);font-family:inherit;font-weight:400">Today</span></div>
+          <div class="mini-driver">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--purple);flex-shrink:0"></div>
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:500;color:#fff">J. Carter – Drug test</div>
+              <div style="font-size:11px;color:var(--text3)">9:00 AM · LabCorp Chicago</div>
+            </div>
+          </div>
+          <div class="mini-driver">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--amber);flex-shrink:0"></div>
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:500;color:#fff">L. Johnson – Orientation day 2</div>
+              <div style="font-size:11px;color:var(--text3)">10:30 AM · Terminal AZ-7</div>
+            </div>
+          </div>
+          <div class="mini-driver">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0"></div>
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:500;color:#fff">M. Torres – Background check call</div>
+              <div style="font-size:11px;color:var(--text3)">2:00 PM · Phone</div>
+            </div>
+          </div>
+          <div class="mini-driver">
+            <div style="width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0"></div>
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:500;color:#fff">B. Martinez – Road test</div>
+              <div style="font-size:11px;color:var(--text3)">3:30 PM · NV Terminal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT ACTIVITY -->
+        <div class="widget-card">
+          <div class="widget-title"><span><i class="ti ti-activity" style="color:var(--gold);margin-right:7px"></i>Recent Activity</span></div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(34,197,94,.12);color:var(--green)"><i class="ti ti-circle-check"></i></div>
+            <div class="activity-text">R. Caldwell hired — orientation passed, start date confirmed</div>
+            <div class="activity-time">2h ago</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(168,85,247,.12);color:var(--purple)"><i class="ti ti-flask"></i></div>
+            <div class="activity-text">P. Singh drug test ordered — LabCorp Houston</div>
+            <div class="activity-time">3h ago</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(245,166,35,.12);color:var(--gold)"><i class="ti ti-chart-bar"></i></div>
+            <div class="activity-text">CDL Score lookup — J. Carter scored 74 (Yellow)</div>
+            <div class="activity-time">5h ago</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(59,130,246,.12);color:var(--blue)"><i class="ti ti-note"></i></div>
+            <div class="activity-text">Note added to M. Torres — background clear, docs verified</div>
+            <div class="activity-time">Yesterday</div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon" style="background:rgba(239,68,68,.12);color:var(--red)"><i class="ti ti-alert-triangle"></i></div>
+            <div class="activity-text">D. Williams flagged — missing MVR, follow up needed</div>
+            <div class="activity-time">Yesterday</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DRIVER DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-top">
+    <div class="drawer-av" id="dAv"></div>
+    <div style="flex:1">
+      <div class="drawer-name" id="dName"></div>
+      <div class="drawer-meta" id="dMeta"></div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap" id="dBadges"></div>
+    </div>
+    <div class="drawer-close" onclick="closeDrawer()"><i class="ti ti-x"></i></div>
+  </div>
+  <div class="drawer-body">
+
+    <div class="d-section">
+      <div class="d-section-title">Contact & Details</div>
+      <div class="d-grid" id="dDetails"></div>
+    </div>
+
+    <div class="d-section">
+      <div class="d-section-title">Current Stage</div>
+      <div class="stage-select" id="stageSelect"></div>
+    </div>
+
+    <div class="d-section">
+      <div class="d-section-title">Hiring Timeline</div>
+      <div class="timeline" id="dTimeline"></div>
+    </div>
+
+    <div class="d-section">
+      <div class="d-section-title">Notes <span id="noteCount" style="color:var(--text3);font-size:11px"></span></div>
+      <div id="notesList"></div>
+      <div class="note-box">
+        <textarea id="noteInput" placeholder="Add a note about this driver…"></textarea>
+        <div class="note-actions">
+          <button class="btn btn-ghost" style="font-size:12px;height:28px;padding:0 10px">Cancel</button>
+          <button class="btn btn-gold" style="font-size:12px;height:28px;padding:0 12px" onclick="addNote()"><i class="ti ti-send"></i> Save Note</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-section">
+      <div class="d-section-title">CDL Score Integration</div>
+      <div style="background:var(--card);border:1px solid rgba(245,166,35,.25);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px">
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:3px">View Full Driver Score</div>
+          <div style="font-size:12px;color:var(--text3)">See commitment score, drug test history, carrier reviews & DOT violations on CDL Score</div>
+        </div>
+        <button class="btn btn-gold" style="flex-shrink:0;font-size:12px" onclick="openCDLScore()"><i class="ti ti-external-link"></i> Open CDL Score</button>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:10px">
+        <div style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center">
+          <div id="dCdlScoreNum" style="font-size:24px;font-weight:700;font-family:'Syne',sans-serif;color:#fff"></div>
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3);margin-top:2px">Commitment Score</div>
+        </div>
+        <div style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center">
+          <div id="dCdlFlag" style="font-size:18px;margin-bottom:2px"></div>
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3)">Hire Flag</div>
+        </div>
+        <div style="flex:1;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;text-align:center">
+          <div id="dDrugStatus" style="font-size:13px;font-weight:600;margin-bottom:2px"></div>
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--text3)">Drug Test</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADD DRIVER MODAL -->
+<div class="modal-bg" id="addModal">
+  <div class="modal">
+    <div class="modal-title"><i class="ti ti-user-plus" style="color:var(--gold);margin-right:8px"></i>Add New Driver</div>
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text" placeholder="Marcus"></div>
+      <div class="form-group"><label>Last Name</label><input type="text" placeholder="Johnson"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Phone</label><input type="text" placeholder="+1 (555) 000-0000"></div>
+      <div class="form-group"><label>Email</label><input type="text" placeholder="driver@email.com"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>CDL Class</label>
+        <select><option>CDL-A</option><option>CDL-B</option><option>CDL-C</option></select>
+      </div>
+      <div class="form-group"><label>State</label><input type="text" placeholder="TX"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>DOT#</label><input type="text" placeholder="3817264"></div>
+      <div class="form-group"><label>Experience (yrs)</label><input type="number" placeholder="5"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Stage</label>
+        <select id="newStage">
+          <option>Lead</option><option>Application Received</option><option>Drug Test Ordered</option><option>Orientation Scheduled</option><option>Pre-hire Review</option><option>Hired</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Endorsements</label><input type="text" placeholder="HazMat, Tanker"></div>
+    </div>
+    <div class="form-group" style="margin-bottom:12px"><label>Source</label>
+      <select><option>Website</option><option>Indeed</option><option>CDL Score</option><option>Referral</option><option>Cold Call</option><option>Job Fair</option></select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-gold" onclick="saveDriver()"><i class="ti ti-circle-check"></i> Add Driver</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STAGES = [
+  {key:'lead',label:'Lead',color:'#8fa3c0',icon:'ti-user'},
+  {key:'application',label:'Application',color:'#3b82f6',icon:'ti-file-text'},
+  {key:'mvr',label:'MVR Requested',color:'#6366f1',icon:'ti-id'},
+  {key:'background',label:'Background Check',color:'#8b5cf6',icon:'ti-shield-check'},
+  {key:'drug_ordered',label:'Drug Test Ordered',color:'#a855f7',icon:'ti-flask'},
+  {key:'drug_ongoing',label:'Drug Test Ongoing',color:'#d946ef',icon:'ti-loader'},
+  {key:'drug_passed',label:'Drug Test Passed',color:'#14b8a6',icon:'ti-circle-check'},
+  {key:'drug_failed',label:'Drug Test Failed',color:'#ef4444',icon:'ti-x'},
+  {key:'flight_booked',label:'Flight Ticket Bought',color:'#f59e0b',icon:'ti-plane'},
+  {key:'orientation',label:'Orientation',color:'#f97316',icon:'ti-school'},
+  {key:'orientation_pass',label:'Orientation Passed',color:'#22c55e',icon:'ti-award'},
+  {key:'road_test',label:'Road Test',color:'#06b6d4',icon:'ti-truck'},
+  {key:'road_pass',label:'Road Test Passed',color:'#0ea5e9',icon:'ti-steering-wheel'},
+  {key:'docs_pending',label:'Docs Pending',color:'#64748b',icon:'ti-file-time'},
+  {key:'pre_hire',label:'Pre-hire Review',color:'#20b2aa',icon:'ti-eye'},
+  {key:'hired',label:'Hired ✓',color:'#22c55e',icon:'ti-star'},
+  {key:'inactive',label:'Inactive',color:'#6b7280',icon:'ti-pause'},
+  {key:'disqualified',label:'Disqualified',color:'#ef4444',icon:'ti-ban'},
+];
+
+const DRIVERS = [
+  {name:'Robert Caldwell',initials:'RC',color:'#22c55e',cdl:'CDL-A',state:'OH',exp:11,dot:'3817264',phone:'(614) 555-0192',email:'r.caldwell@email.com',added:'May 3, 2026',source:'CDL Score',stage:'hired',score:98,flag:'green',drug:'Passed',endorsements:'HazMat, Tanker',notes:['Background clear. All docs verified. Great attitude per dispatch.'],timeline:[{label:'Lead added',date:'Apr 2',color:'#8fa3c0',done:true},{label:'Application received',date:'Apr 5',color:'#3b82f6',done:true},{label:'Drug test passed',date:'Apr 10',color:'#14b8a6',done:true},{label:'Orientation completed',date:'Apr 17',color:'#22c55e',done:true},{label:'Hired',date:'Apr 18',color:'#22c55e',done:true}]},
+  {name:'James Carter',initials:'JC',color:'#a855f7',cdl:'CDL-A',state:'IL',exp:6,dot:'2914533',phone:'(312) 555-0388',email:'j.carter@email.com',added:'May 20, 2026',source:'Indeed',stage:'drug_ongoing',score:74,flag:'yellow',drug:'Ongoing',endorsements:'Tanker',notes:['Called May 22 — confirmed test appointment.'],timeline:[{label:'Lead added',date:'May 20',color:'#8fa3c0',done:true},{label:'Application received',date:'May 21',color:'#3b82f6',done:true},{label:'MVR clean',date:'May 22',color:'#6366f1',done:true},{label:'Drug test ordered',date:'May 24',color:'#a855f7',done:true},{label:'Drug test result',date:'Pending',color:'#d946ef',done:false}]},
+  {name:'Linda Johnson',initials:'LJ',color:'#f97316',cdl:'CDL-A',state:'AZ',exp:9,dot:'5523812',phone:'(602) 555-0244',email:'l.johnson@email.com',added:'May 12, 2026',source:'Referral',stage:'orientation',score:88,flag:'green',drug:'Passed',endorsements:'HazMat',notes:['Day 1 orientation went well. Very professional.','Flight AZ from Chicago — confirmed arrival May 11 7pm.'],timeline:[{label:'Lead added',date:'May 12',color:'#8fa3c0',done:true},{label:'Drug test passed',date:'May 16',color:'#14b8a6',done:true},{label:'Flight booked',date:'May 18',color:'#f59e0b',done:true},{label:'Orientation day 1',date:'May 27',color:'#f97316',done:true},{label:'Orientation day 2',date:'Today',color:'#f97316',done:false}]},
+  {name:'Miguel Torres',initials:'MT',color:'#3b82f6',cdl:'CDL-A',state:'CA',exp:4,dot:'7731009',phone:'(213) 555-0411',email:'m.torres@email.com',added:'May 24, 2026',source:'Website',stage:'background',score:82,flag:'green',drug:'Not started',endorsements:'',notes:['Docs submitted. Background check in progress.'],timeline:[{label:'Lead added',date:'May 24',color:'#8fa3c0',done:true},{label:'Application received',date:'May 25',color:'#3b82f6',done:true},{label:'Background check',date:'May 26',color:'#8b5cf6',done:false}]},
+  {name:'Brandon Martinez',initials:'BM',color:'#14b8a6',cdl:'CDL-A',state:'NV',exp:7,dot:'4402177',phone:'(702) 555-0319',email:'b.martinez@email.com',added:'May 10, 2026',source:'Job Fair',stage:'road_test',score:91,flag:'green',drug:'Passed',endorsements:'Doubles/Triples',notes:['Strong candidate. Road test tomorrow 3:30pm NV terminal.'],timeline:[{label:'Lead added',date:'May 10',color:'#8fa3c0',done:true},{label:'Drug test passed',date:'May 14',color:'#14b8a6',done:true},{label:'Orientation passed',date:'May 20',color:'#22c55e',done:true},{label:'Road test',date:'Today',color:'#06b6d4',done:false}]},
+  {name:'Simran Patel',initials:'SP',color:'#22c55e',cdl:'CDL-A',state:'MI',exp:12,dot:'9981234',phone:'(734) 555-0177',email:'s.patel@email.com',added:'Apr 28, 2026',source:'CDL Score',stage:'hired',score:96,flag:'green',drug:'Passed',endorsements:'HazMat, Tanker, Doubles',notes:['Outstanding hire. 12 yrs clean record.'],timeline:[{label:'Lead',date:'Apr 28',color:'#8fa3c0',done:true},{label:'Drug test passed',date:'May 2',color:'#14b8a6',done:true},{label:'Orientation passed',date:'May 8',color:'#22c55e',done:true},{label:'Hired',date:'May 9',color:'#22c55e',done:true}]},
+  {name:'Devon Williams',initials:'DW',color:'#f59e0b',cdl:'CDL-A',state:'TX',exp:3,dot:'6621504',phone:'(214) 555-0093',email:'d.williams@email.com',added:'May 26, 2026',source:'Cold Call',stage:'lead',score:61,flag:'yellow',drug:'Not started',endorsements:'',notes:['Missing MVR — follow up needed. Called twice no answer.'],timeline:[{label:'Lead added',date:'May 26',color:'#8fa3c0',done:true}]},
+  {name:'Richard Okafor',initials:'RO',color:'#6366f1',cdl:'CDL-A',state:'GA',exp:8,dot:'3308847',phone:'(404) 555-0527',email:'r.okafor@email.com',added:'May 27, 2026',source:'Indeed',stage:'lead',score:79,flag:'yellow',drug:'Not started',endorsements:'Tanker',notes:[],timeline:[{label:'Lead added',date:'May 27',color:'#8fa3c0',done:true}]},
+];
+
+let currentDriverIdx = null;
+let currentFilter = 'all';
+
+function getStage(key){return STAGES.find(s=>s.key===key)||STAGES[0]}
+
+function renderTable(){
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const tbody = document.getElementById('driverBody');
+  tbody.innerHTML = '';
+  DRIVERS.forEach((d,i)=>{
+    if(search && !d.name.toLowerCase().includes(search) && !d.dot.includes(search)) return;
+    if(currentFilter==='hired' && d.stage!=='hired') return;
+    if(currentFilter==='pipeline' && ['hired','lead','inactive','disqualified'].includes(d.stage)) return;
+    if(currentFilter==='active' && ['inactive','disqualified'].includes(d.stage)) return;
+    const st = getStage(d.stage);
+    const scoreColor = d.score>=85?'#22c55e':d.score>=65?'#f59e0b':'#ef4444';
+    const flagMap={green:'<span class="flag" style="background:rgba(34,197,94,.12);color:#22c55e"><i class="ti ti-circle-check" style="font-size:12px"></i> Safe Hire</span>',yellow:'<span class="flag" style="background:rgba(245,158,11,.12);color:#f59e0b"><i class="ti ti-alert-triangle" style="font-size:12px"></i> Verify First</span>',red:'<span class="flag" style="background:rgba(239,68,68,.12);color:#ef4444"><i class="ti ti-ban" style="font-size:12px"></i> Do Not Hire</span>'};
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="driver-cell"><div class="driver-av" style="background:${d.color}22;color:${d.color}">${d.initials}</div><div><div class="driver-name">${d.name}</div><div class="driver-id">DOT# ${d.dot}</div></div></div></td>
+      <td><span style="font-weight:500;color:var(--text)">${d.cdl}</span><span style="color:var(--text3);margin-left:5px">· ${d.state}</span></td>
+      <td><span class="status-badge" style="background:${st.color}18;color:${st.color}"><span class="badge-dot" style="background:${st.color}"></span>${st.label}</span></td>
+      <td><div class="score-bar-wrap"><div class="score-bar"><div class="score-fill" style="width:${d.score}%;background:${scoreColor}"></div></div><span class="score-num" style="color:${scoreColor}">${d.score}</span></div></td>
+      <td>${flagMap[d.flag]||''}</td>
+      <td style="color:var(--text2);font-size:12px">${d.phone}</td>
+      <td style="color:var(--text3);font-size:12px">${d.added}</td>
+      <td><div class="action-cell">
+        <div class="row-btn" title="View details" onclick="openDrawer(${i})"><i class="ti ti-eye"></i></div>
+        <div class="row-btn" title="Add note" onclick="openDrawer(${i});setTimeout(()=>document.getElementById('noteInput').focus(),400)"><i class="ti ti-pencil"></i></div>
+        <div class="row-btn cdl-btn" title="CDL Score" onclick="openCDLScore()"><i class="ti ti-chart-bar"></i></div>
+        <div class="row-btn" title="Call" onclick="showToast('Calling '+DRIVERS[${i}].name+'…')"><i class="ti ti-phone"></i></div>
+      </div></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function openDrawer(idx){
+  currentDriverIdx = idx;
+  const d = DRIVERS[idx];
+  const st = getStage(d.stage);
+  const scoreColor = d.score>=85?'#22c55e':d.score>=65?'#f59e0b':'#ef4444';
+  document.getElementById('dAv').style.cssText=`background:${d.color}22;color:${d.color};width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0`;
+  document.getElementById('dAv').textContent=d.initials;
+  document.getElementById('dName').textContent=d.name;
+  document.getElementById('dMeta').textContent=`${d.cdl} · ${d.exp} yrs · ${d.state} · DOT# ${d.dot}`;
+  document.getElementById('dBadges').innerHTML=`<span class="status-badge" style="background:${st.color}18;color:${st.color};font-size:11px"><span class="badge-dot" style="background:${st.color}"></span>${st.label}</span>${d.endorsements?`<span class="status-badge" style="background:rgba(59,130,246,.1);color:#3b82f6;font-size:11px">${d.endorsements}</span>`:''}`;
+  document.getElementById('dDetails').innerHTML=`
+    <div class="d-field"><div class="d-field-label">Phone</div><div class="d-field-val">${d.phone}</div></div>
+    <div class="d-field"><div class="d-field-label">Email</div><div class="d-field-val" style="font-size:12px">${d.email}</div></div>
+    <div class="d-field"><div class="d-field-label">Added</div><div class="d-field-val">${d.added}</div></div>
+    <div class="d-field"><div class="d-field-label">Source</div><div class="d-field-val">${d.source}</div></div>
+    <div class="d-field"><div class="d-field-label">Experience</div><div class="d-field-val">${d.exp} years</div></div>
+    <div class="d-field"><div class="d-field-label">Endorsements</div><div class="d-field-val">${d.endorsements||'None'}</div></div>
+  `;
+  const stageHtml = STAGES.map(s=>`<div class="stage-opt${s.key===d.stage?' active-stage':''}" onclick="setStage(${idx},'${s.key}',this)"><i class="ti ${s.icon}" style="color:${s.color};font-size:14px"></i><span style="font-size:11px">${s.label}</span></div>`).join('');
+  document.getElementById('stageSelect').innerHTML=stageHtml;
+  const tlHtml = d.timeline.map((t,ti)=>`
+    <div class="tl-item">
+      <div class="tl-left">
+        <div class="tl-dot" style="background:${t.done?t.color+'22':'rgba(30,52,85,.8)'};color:${t.done?t.color:'#5a7499'};border:1.5px solid ${t.done?t.color:'#1e3455'}">
+          <i class="ti ${t.done?'ti-check':'ti-clock'}" style="font-size:11px"></i>
+        </div>
+        ${ti<d.timeline.length-1?'<div class="tl-line"></div>':''}
+      </div>
+      <div class="tl-right">
+        <div class="tl-label" style="color:${t.done?'#fff':'#5a7499'}">${t.label}</div>
+        <div class="tl-date">${t.date}</div>
+        ${t.note?`<div class="tl-note">${t.note}</div>`:''}
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('dTimeline').innerHTML=tlHtml;
+  renderNotes(idx);
+  document.getElementById('dCdlScoreNum').textContent=d.score;
+  document.getElementById('dCdlScoreNum').style.color=scoreColor;
+  const flagLabels={green:'🟢 Safe Hire',yellow:'🟡 Verify First',red:'🔴 Do Not Hire'};
+  document.getElementById('dCdlFlag').innerHTML=`<span style="font-size:12px;font-weight:600;color:${scoreColor}">${flagLabels[d.flag]||d.flag}</span>`;
+  document.getElementById('dDrugStatus').textContent=d.drug;
+  const drugColor=d.drug==='Passed'?'#22c55e':d.drug==='Ongoing'?'#f59e0b':d.drug==='Failed'?'#ef4444':'#8fa3c0';
+  document.getElementById('dDrugStatus').style.color=drugColor;
+  document.getElementById('drawerOverlay').classList.add('open');
+  document.getElementById('drawer').classList.add('open');
+}
+
+function renderNotes(idx){
+  const d = DRIVERS[idx];
+  document.getElementById('noteCount').textContent=`(${d.notes.length})`;
+  document.getElementById('notesList').innerHTML=d.notes.map((n,ni)=>`
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:8px;position:relative">
+      <div style="font-size:12px;color:var(--text2);line-height:1.6">${n}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
+        <span style="font-size:10px;color:var(--text3)"><i class="ti ti-user" style="font-size:11px"></i> Jordan R. · Just now</span>
+        <span style="font-size:11px;color:var(--red);cursor:pointer" onclick="deleteNote(${idx},${ni})"><i class="ti ti-trash"></i></span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addNote(){
+  const input = document.getElementById('noteInput');
+  const val = input.value.trim();
+  if(!val||currentDriverIdx===null) return;
+  DRIVERS[currentDriverIdx].notes.unshift(val);
+  input.value='';
+  renderNotes(currentDriverIdx);
+  showToast('Note saved');
+}
+
+function deleteNote(dIdx,nIdx){
+  DRIVERS[dIdx].notes.splice(nIdx,1);
+  renderNotes(dIdx);
+}
+
+function setStage(dIdx,stageKey,el){
+  DRIVERS[dIdx].stage=stageKey;
+  document.querySelectorAll('.stage-opt').forEach(e=>e.classList.remove('active-stage'));
+  el.classList.add('active-stage');
+  renderTable();
+  showToast('Stage updated to: '+getStage(stageKey).label);
+}
+
+function closeDrawer(){
+  document.getElementById('drawerOverlay').classList.remove('open');
+  document.getElementById('drawer').classList.remove('open');
+}
+
+function openAddModal(){document.getElementById('addModal').classList.add('open')}
+function closeModal(){document.getElementById('addModal').classList.remove('open')}
+function saveDriver(){showToast('Driver added successfully');closeModal()}
+
+function filterDrivers(){renderTable()}
+function filterTab(el,f){
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  currentFilter=f;
+  renderTable();
+}
+
+function setNav(el){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+let pipeOpen=true;
+function togglePipeline(){
+  pipeOpen=!pipeOpen;
+  document.getElementById('pipelineBody').style.display=pipeOpen?'block':'none';
+  document.getElementById('pipeToggleText').textContent=pipeOpen?'Hide':'Show';
+  document.getElementById('pipeToggleIcon').className=pipeOpen?'ti ti-eye':'ti ti-eye-off';
+}
+
+function openCDLScore(){window.open('https://www.cdlscore.org','_blank')}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+document.getElementById('addModal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+
+renderTable();
+</script>
+</body>
+</html>
